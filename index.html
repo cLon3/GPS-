@@ -242,8 +242,8 @@ function setRoute(rt){
     for(let i=j;i<Math.min(C.length,j+3000);i++){const dd=dist(C[i],ml);if(dd<bd){bd=dd;best=i}if(bd<1&&dd>200)break}
     j=best;s.at=cum[best]});
   if(line){map.removeLayer(line);map.removeLayer(lineCase)}
-  lineCase=L.polyline(C,{color:'#9a4512',weight:11,opacity:.9}).addTo(map);
-  line=L.polyline(C,{color:'#ef8f50',weight:7}).addTo(map);
+  lineCase=L.polyline(C,{color:'#0b3d91',weight:11,opacity:.9}).addTo(map);
+  line=L.polyline(C,{color:'#2f8cff',weight:7}).addTo(map);
   if(destMk)map.removeLayer(destMk);destMk=L.marker(C[C.length-1],{icon:destIcon}).addTo(map);
   curAlong=0;wxStretches=[];wxLoaded=false;wxAlerted=new Set();wxLayer.clearLayers();$('wxList').style.display='none';
   updateTrip(0);
