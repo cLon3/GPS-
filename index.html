@@ -357,8 +357,8 @@ async function loadRouteWx(first){
   if(cur)ss.push(cur);
   wxStretches=ss;wxLoaded=true;wxLayer.clearLayers();
   ss.forEach(s=>{const W=WX[s.k],seg=slice(s.start,s.end),o={pane:'wx-'+s.k,color:VEIL[s.k][0],lineCap:'round',lineJoin:'round',interactive:false};
-    L.polyline(seg,{...o,weight:64,opacity:.45}).addTo(wxLayer);   /* borde difuminado */
-    L.polyline(seg,{...o,weight:40,opacity:1}).addTo(wxLayer);
+    L.polyline(seg,{...o,weight:21,opacity:.45}).addTo(wxLayer);   /* borde difuminado */
+    L.polyline(seg,{...o,weight:13,opacity:1}).addTo(wxLayer);
     L.marker(pointAt(s.start),{icon:L.divIcon({className:'wxi',iconSize:[0,0],html:`<span class="wxb" style="background:${W.c};color:${W.f};opacity:.85">${W.t}</span>`}),keyboard:false,interactive:false}).addTo(wxLayer)});
   renderWxList();wxCheck(curAlong);
   try{const e=await(await fetch('https://api.open-meteo.com/v1/elevation?latitude='+pts.map(p=>p[0].toFixed(4)).join(',')+'&longitude='+pts.map(p=>p[1].toFixed(4)).join(','))).json();
